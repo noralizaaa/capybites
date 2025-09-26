@@ -1,40 +1,80 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:project_mobile/app/modules/AyamBakar/controllers/ayam_controller.dart';
+import 'package:project_mobile/app/modules/AyamBakar/controllers/ayam_controller.dart'; // Pastikan path benar
 import 'package:project_mobile/app/routes/app_routes.dart';
+import '../../webview/webviewpage.dart';
 
 class AyamWidget extends StatelessWidget {
   final AyamController controller = Get.find<AyamController>();
+
+  AyamWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(16.0),
-      child: SingleChildScrollView(  // Membungkus Column dengan SingleChildScrollView
+      child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Image.asset(
-              'assets/images/bakar.png',  // Ganti dengan path gambar dari assets
-              height: 200,
-              fit: BoxFit.cover,
+            Stack(
+              children: [
+                Image.asset(
+                  'assets/images/bakar.png', // Pastikan path gambar benar
+                  height: 200,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+                Positioned(
+                  top: 10,
+                  right: 10,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      // Navigasi ke halaman WebView untuk kalkulator kalori
+                      Get.to(() => WebViewPage(
+                        url: 'https://www.webmd.com/diet/healthtool-food-calorie-counter',
+                      ));
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.orange, // Warna tombol
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    ),
+                    child: Text(
+                      'Hitung Kalori',
+                      style: TextStyle(fontSize: 12),
+                    ),
+                  ),
+                ),
+              ],
             ),
             SizedBox(height: 16),
-            Text('Ayam Bakar', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+            Text(
+              'Ayam Bakar',
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ),
             SizedBox(height: 8),
-            Text('Grilled Chicken with Sweet Spices', style: TextStyle(fontSize: 16, color: Colors.grey)),
+            Text(
+              'Grilled Chicken with Sweet Spices',
+              style: TextStyle(fontSize: 16, color: Colors.grey),
+            ),
             SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Obx(() => Text('Rp ${controller.totalPrice.value}', style: TextStyle(fontSize: 24, color: Colors.orange))),
+                Obx(() => Text(
+                  'Rp ${controller.totalPrice.value}',
+                  style: TextStyle(fontSize: 24, color: Colors.orange),
+                )),
                 Row(
                   children: [
                     IconButton(
                       icon: Icon(Icons.remove),
                       onPressed: controller.decreaseQuantity,
                     ),
-                    Obx(() => Text('${controller.quantity.value}', style: TextStyle(fontSize: 20))),
+                    Obx(() => Text(
+                      '${controller.quantity.value}',
+                      style: TextStyle(fontSize: 20),
+                    )),
                     IconButton(
                       icon: Icon(Icons.add),
                       onPressed: controller.increaseQuantity,
@@ -44,7 +84,10 @@ class AyamWidget extends StatelessWidget {
               ],
             ),
             Divider(),
-            Text('Toppings', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            Text(
+              'Toppings',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
             SizedBox(height: 8),
             Obx(() {
               return Column(
@@ -60,7 +103,8 @@ class AyamWidget extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: () {
+                onPressed: () async {
+                  await controller.addToCart();
                   Get.toNamed(Routes.CART);
                 },
                 style: ElevatedButton.styleFrom(
@@ -69,10 +113,13 @@ class AyamWidget extends StatelessWidget {
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(16.0),
-                  child: Text('Add to Cart', style: TextStyle(fontSize: 16)),
+                  child: Text(
+                    'Add to Cart',
+                    style: TextStyle(fontSize: 16),
+                  ),
                 ),
               ),
-            )
+            ),
           ],
         ),
       ),

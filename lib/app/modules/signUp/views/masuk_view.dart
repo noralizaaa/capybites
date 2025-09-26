@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:project_mobile/app/routes/app_routes.dart';
 import '../controllers/masuk_controller.dart';
 import '../widget/custom_masuk.dart';
 
@@ -49,27 +48,15 @@ class MasukView extends GetView<MasukController> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Input Fields
-                      CustomMasuk(
-                        label: "Full name",
-                        controller: controller.fullNameController,
-                      ),
-                      CustomMasuk(
-                        label: "Password",
-                        controller: controller.passwordController,
-                        isPassword: true,
-                      ),
+                      // Email and Password Input Fields
                       CustomMasuk(
                         label: "Email",
                         controller: controller.emailController,
                       ),
                       CustomMasuk(
-                        label: "Mobile Number",
-                        controller: controller.mobileNumberController,
-                      ),
-                      CustomMasuk(
-                        label: "Date of birth",
-                        controller: controller.dobController,
+                        label: "Password",
+                        controller: controller.passwordController,
+                        isPassword: true,
                       ),
                       SizedBox(height: 10),
                       // Terms and conditions
@@ -82,7 +69,7 @@ class MasukView extends GetView<MasukController> {
                       Center(
                         child: ElevatedButton(
                           onPressed: () {
-                            Get.toNamed(Routes.HOMEPAGE);
+                            controller.signUp();
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Color(0xFFE95322), // Button color
@@ -99,35 +86,6 @@ class MasukView extends GetView<MasukController> {
                             style: TextStyle(fontSize: 18, color: Colors.white),
                           ),
                         ),
-                      ),
-                      SizedBox(height: 20),
-                      Center(
-                        child: Text(
-                          "or sign up with",
-                          style: TextStyle(fontSize: 14, color: Colors.grey),
-                        ),
-                      ),
-                      SizedBox(height: 10),
-                      // Social media sign up buttons
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          IconButton(
-                            icon: Image.asset('assets/icons/google.png'),
-                            iconSize: 40,
-                            onPressed: () {
-                              // Google sign up
-                            },
-                          ),
-                          SizedBox(width: 20),
-                          IconButton(
-                            icon: Image.asset('assets/icons/facebook.png'),
-                            iconSize: 40,
-                            onPressed: () {
-                              // Facebook sign up
-                            },
-                          ),
-                        ],
                       ),
                       SizedBox(height: 20),
                       Center(

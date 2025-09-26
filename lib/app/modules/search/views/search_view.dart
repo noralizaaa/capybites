@@ -2,12 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:project_mobile/app/modules/search/widgets/search_button.dart';
 import 'package:project_mobile/app/modules/search/widgets/search_item.dart';
-import 'package:project_mobile/app/routes/app_routes.dart';
+import '../../../routes/app_routes.dart';
 import '../controllers/search_controller.dart';
 
-
-class SearchView extends GetView <MySearchController>
-{
+class SearchView extends GetView<MySearchController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -32,6 +30,7 @@ class SearchView extends GetView <MySearchController>
                 child: Padding(
                   padding: const EdgeInsets.only(left: 12),
                   child: TextField(
+                    controller: controller.searchController,
                     decoration: InputDecoration(
                       hintText: 'Search',
                       border: InputBorder.none,
@@ -40,9 +39,15 @@ class SearchView extends GetView <MySearchController>
                 ),
               ),
               IconButton(
+                icon: Icon(Icons.mic, color: Colors.orange),
+                onPressed: () {
+                  controller.listen(); // Call the listen function in the controller
+                },
+              ),
+              IconButton(
                 icon: Icon(Icons.tune, color: Colors.orange),
                 onPressed: () {
-                  // Aksi untuk membuka filter
+                  // Action for opening filter options
                 },
               ),
             ],
@@ -122,27 +127,23 @@ class SearchView extends GetView <MySearchController>
         ),
       ),
       bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: Color(0xFFE95322), // Warna background sesuai gambar
-        selectedItemColor: Colors.amber[300], // Warna saat ikon dipilih
-        unselectedItemColor: Colors.amber[100], // Warna saat ikon tidak dipilih
-        showSelectedLabels: false, // Tidak menampilkan label saat dipilih
-        showUnselectedLabels: false, // Tidak menampilkan label saat tidak dipilih
+        backgroundColor: Color(0xFFE95322), // Background color matching the design
+        selectedItemColor: Colors.amber[300], // Color for selected icon
+        unselectedItemColor: Colors.amber[100], // Color for unselected icon
+        showSelectedLabels: false, // Hide labels when selected
+        showUnselectedLabels: false, // Hide labels when not selected
         iconSize: 30,
-        currentIndex: 0, // Indeks halaman saat ini (HomePage)
+        currentIndex: 0, // Current page index (HomePage)
         onTap: (index) {
           if (index == 0) {
-            Get.toNamed(Routes.HOMEPAGE); // Navigasi ke halaman Orders
-          }
-          if (index == 1) {
-            Get.toNamed(Routes.ORDERS); // Navigasi ke halaman Orders
-          }
-          if (index == 2){
+            Get.toNamed(Routes.HOMEPAGE);
+          } else if (index == 1) {
+            Get.toNamed(Routes.ORDERS);
+          } else if (index == 2) {
             Get.toNamed(Routes.FAVORITE);
-          }
-          if (index == 3){
+          } else if (index == 3) {
             Get.toNamed(Routes.UTAMA);
           }
-          // Tambahkan logika untuk halaman lainnya jika diperlukan
         },
         items: <BottomNavigationBarItem>[
           BottomNavigationBarItem(
@@ -166,7 +167,6 @@ class SearchView extends GetView <MySearchController>
               'assets/icons/favorite.png',
               width: 30,
               height: 30,
-
             ),
             label: '',
           ),

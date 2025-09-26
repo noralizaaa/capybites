@@ -12,8 +12,11 @@ class SnackItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: (){
-        if(snackItem.name == 'Onion Ring'){
+        if(snackItem.name == 'Capybara Macaroon'){
           Get.toNamed(Routes.ONION);
+        }
+        if(snackItem.name == 'Capybara Nugget'){
+          Get.toNamed(Routes.NUGGET);
         }
       },
         child: Padding(

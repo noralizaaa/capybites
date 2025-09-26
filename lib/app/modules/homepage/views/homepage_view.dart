@@ -273,7 +273,7 @@ class HomePageView extends GetView<HomePageController> {
                     color: Colors.orange,
                     borderRadius: BorderRadius.circular(20),
                     image: DecorationImage(
-                      image: AssetImage('assets/images/geprek.png'),
+                      image: AssetImage('assets/images/burger.png'),
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -316,7 +316,7 @@ class HomePageView extends GetView<HomePageController> {
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(10),
                           image: DecorationImage(
-                            image: AssetImage('assets/images/geprek.png'),
+                            image: AssetImage('assets/images/coffee.png'),
                             fit: BoxFit.cover,
                           ),
                         ),

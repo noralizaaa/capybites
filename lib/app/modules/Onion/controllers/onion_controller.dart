@@ -1,28 +1,44 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:get/get.dart';
 
 class OnionController extends GetxController {
   var quantity = 1.obs;
-  var totalPrice = 15000.obs;
+  var basePrice = 35000;
+  var totalPrice = 35000.obs;
   var toppings = {
-    "Sambal": 5000,
-    "Kerupuk": 5000,
-    "Sayur": 5000,
-    "Nasi": 5000
+    "Sauce": 5000,
+    "Cheese": 5000,
+    "Lettuce": 5000,
+    "Pickle": 5000
   }.obs;
 
   void increaseQuantity() {
-    quantity++;
+    quantity.value++;
     updateTotalPrice();
   }
 
   void decreaseQuantity() {
-    if (quantity > 1) {
-      quantity--;
+    if (quantity.value > 1) {
+      quantity.value--;
       updateTotalPrice();
     }
   }
 
   void updateTotalPrice() {
-    totalPrice.value = 15000 * quantity.value;
+    totalPrice.value = basePrice * quantity.value;
+  }
+
+  Future<void> addToCart() async {
+    try {
+      await FirebaseFirestore.instance.collection('cart').add({
+        'item': 'Capybara Macaroon',
+        'quantity': quantity.value,
+        'totalPrice': totalPrice.value,
+        'toppings': toppings.keys.toList(),
+      });
+      Get.snackbar("Success", "Item added to cart");
+    } catch (e) {
+      Get.snackbar("Error", "Failed to add item to cart");
+    }
   }
 }

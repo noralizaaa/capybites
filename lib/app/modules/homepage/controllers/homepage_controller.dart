@@ -3,15 +3,15 @@ import 'package:get/get.dart';
 class HomePageController extends GetxController {
   // Example data for categories and best sellers
   var bestSellers = [
-    {'name': 'Sate Ayam', 'image': 'assets/images/sate.png'},
-    {'name': 'Kari Ayam', 'image': 'assets/images/curry.png'},
-    {'name': 'Ayam Geprek', 'image': 'assets/images/geprek.png'},
-    {'name': 'Onion Rings', 'image': 'assets/images/onion.png'},
+    {'name': 'Capybara Burger', 'image': 'assets/images/burger.png'},
+    {'name': 'Capybara Rice Burger', 'image': 'assets/images/rice.png'},
+    {'name': 'Capybara Macaroon', 'image': 'assets/images/macaroon.png'},
+    {'name': 'Chocolate Ice', 'image': 'assets/images/coklat.png'},
   ].obs;
 
   var recommended = [
-    {'name': 'Ayam Bakar', 'image': 'assets/images/bakar.png', 'price': 5.0},
-    {'name': 'French Fries', 'image': 'assets/images/kentang.png', 'price': 6.0},
+    {'name': 'Capybara Burger', 'image': 'assets/images/burger.png', 'price': 5.0},
+    {'name': 'Coffee', 'image': 'assets/images/coffee.png', 'price': 6.0},
   ].obs;
 
 

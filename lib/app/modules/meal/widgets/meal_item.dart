@@ -12,9 +12,12 @@ class MealItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        if (mealItem.name == 'Ayam Bakar') {
+        if (mealItem.name == 'Capybara Burger') {
           // Navigasi ke halaman Ayam Bakar
           Get.toNamed(Routes.AYAM);
+        }
+        if (mealItem.name == 'Capybara Rice Burger') {
+          Get.toNamed(Routes.RICE);
         }
       },
       child: Padding(

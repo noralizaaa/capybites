@@ -4,18 +4,18 @@ import 'package:project_mobile/app/modules/drink/models/drink_item_model.dart';
 class DrinkController extends GetxController {
   var drinkItems = <DrinkItem>[
     DrinkItem(
-      name: 'Es Teh',
-      description: 'Made with white rum, fresh mint leaves, lime juice, simple syrup, and a splash of soda water.',
-      price: '5.000',
+      name: 'Coffee',
+      description: 'Coffee with bear shape ice',
+      price: '35.000',
       rating: 5.0,
-      imageUrl: 'assets/images/teh.png',
+      imageUrl: 'assets/images/coffee.png',
     ),
     DrinkItem(
-      name: 'Iced Coffee',
-      description: 'Espresso, chilled milk, and a touch of sweetness, served over ice for a smooth.',
-      price: '15.000',
+      name: 'Chocolate Ice',
+      description: 'Pure Chocolate With Ice',
+      price: '35.000',
       rating: 4.0,
-      imageUrl: 'assets/images/jeruk.png',
+      imageUrl: 'assets/images/chocolate.png',
     ),
   ].obs;
 }

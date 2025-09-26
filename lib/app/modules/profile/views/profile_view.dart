@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:project_mobile/app/modules/profile/widgets/profile_item_widget.dart';
-import 'package:project_mobile/app/routes/app_routes.dart';
+import 'package:project_mobile/app/routes/app_routes.dart'; // Pastikan Audio route sudah ada di sini
 import '../controllers/profile_controller.dart';
 
 class ProfileView extends GetView<ProfileController> {
@@ -61,9 +61,12 @@ class ProfileView extends GetView<ProfileController> {
                     onTap: () {},
                   ),
                   ProfileItemWidget(
-                    icon: Icons.location_on,
-                    title: 'Address',
-                    onTap: () {},
+                    icon: Icons.audiotrack, // Ganti ikon dengan ikon audio
+                    title: 'Audio', // Ubah judul menjadi Audio
+                    onTap: () {
+                      // Routing ke halaman Audio
+                      Get.toNamed(Routes.AUDIO); // Pastikan sudah ada route AUDIO
+                    },
                   ),
                   ProfileItemWidget(
                     icon: Icons.payment,

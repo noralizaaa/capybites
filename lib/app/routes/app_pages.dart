@@ -5,12 +5,22 @@ import 'package:project_mobile/app/modules/AyamBakar/views/ayam_view.dart';
 import 'package:project_mobile/app/modules/BagianDua/views/auth_view.dart';
 import 'package:project_mobile/app/modules/CancelValid/bindings/cancelvalid_binding.dart';
 import 'package:project_mobile/app/modules/CancelValid/views/cancelvalid_view.dart';
+import 'package:project_mobile/app/modules/Coklat/bindings/coklat_binding.dart';
+import 'package:project_mobile/app/modules/Coklat/views/coklat_view.dart';
 import 'package:project_mobile/app/modules/Onion/bindings/onion_binding.dart';
 import 'package:project_mobile/app/modules/Onion/views/onion_view.dart';
 import 'package:project_mobile/app/modules/ProfilUtama/bindings/utama_binding.dart';
 import 'package:project_mobile/app/modules/ProfilUtama/views/utama_view.dart';
+import 'package:project_mobile/app/modules/Rate/bindings/rate_binding.dart';
+import 'package:project_mobile/app/modules/Rate/views/rate_view.dart';
+import 'package:project_mobile/app/modules/RiceBurger/bindings/rice_binding.dart';
+import 'package:project_mobile/app/modules/RiceBurger/views/rice_view.dart';
+import 'package:project_mobile/app/modules/Scanner/bindings/scanner_binding.dart';
+import 'package:project_mobile/app/modules/Scanner/views/scanner_view.dart';
 import 'package:project_mobile/app/modules/Teh/bindings/teh_binding.dart';
 import 'package:project_mobile/app/modules/Teh/views/teh_view.dart';
+import 'package:project_mobile/app/modules/audio/bindings/audio_binding.dart';
+import 'package:project_mobile/app/modules/audio/views/audio_player_view.dart';
 import 'package:project_mobile/app/modules/cancelOrder/bindings/canor_binding.dart';
 import 'package:project_mobile/app/modules/cancelOrder/views/canor_view.dart';
 import 'package:project_mobile/app/modules/cancelled/bindings/cancelled_binding.dart';
@@ -30,10 +40,14 @@ import 'package:project_mobile/app/modules/favorite/views/favorite_view.dart';
 import 'package:project_mobile/app/modules/home/views/food_view.dart';
 import 'package:project_mobile/app/modules/homepage/bindings/homepage_binding.dart';
 import 'package:project_mobile/app/modules/homepage/views/homepage_view.dart';
+import 'package:project_mobile/app/modules/locations/bindings/location_binding.dart';
+import 'package:project_mobile/app/modules/locations/views/location_view.dart';
 import 'package:project_mobile/app/modules/logout/bindings/logout_binding.dart';
 import 'package:project_mobile/app/modules/logout/views/logout_view.dart';
 import 'package:project_mobile/app/modules/meal/bindings/meal_binding.dart';
 import 'package:project_mobile/app/modules/meal/views/meal_view.dart';
+import 'package:project_mobile/app/modules/nugget/bindings/nugget_binding.dart';
+import 'package:project_mobile/app/modules/nugget/views/nugget_view.dart';
 import 'package:project_mobile/app/modules/orders/bindings/orders_binding.dart';
 import 'package:project_mobile/app/modules/orders/views/orders_view.dart';
 import 'package:project_mobile/app/modules/payment/bindings/payment_binding.dart';
@@ -181,7 +195,7 @@ class AppPages {
     ),
     GetPage(
         name: Routes.PESAN,
-        page: () => OrderView(),
+        page: () => PesanView(),
         binding: PesanBindings(),
     ),
     GetPage(
@@ -189,5 +203,40 @@ class AppPages {
         page: () => DetailsView(),
         binding: DetailsBindings(),
     ),
+    GetPage(
+        name: Routes.RATE,
+        page: () => RateView(),
+        binding: RateBinding(),
+    ),
+    GetPage(
+        name: Routes.AUDIO,
+        page: () => AudioView(),
+        binding: AudioBinding(),
+    ),
+    GetPage(
+        name: Routes.SCANNER,
+        page: () => ScannerView(),
+        binding: ScannerBinding(),
+    ),
+    GetPage(
+        name: Routes.LOCATION,
+        page: () => LocationView(),
+        binding: LocationBinding(),
+    ),
+    GetPage(
+        name: Routes.RICE,
+        page: () => RiceView(),
+        binding: RiceBinding(),
+    ),
+    GetPage(
+        name: Routes.NUGGET,
+        page: () => NuggetView(),
+        binding: NuggetBinding(),
+    ),
+    GetPage(
+        name: Routes.COKLAT,
+        page: () => CoklatView(),
+        binding: CoklatBinding(),
+    )
   ];
 }

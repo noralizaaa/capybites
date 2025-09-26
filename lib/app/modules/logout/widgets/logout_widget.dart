@@ -1,6 +1,6 @@
+// logout_widget.dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:project_mobile/app/routes/app_routes.dart';
 import '../controllers/logout_controller.dart';
 
 class LogoutDialogWidget extends GetView<LogoutController> {
@@ -48,13 +48,11 @@ class LogoutDialogWidget extends GetView<LogoutController> {
                       borderRadius: BorderRadius.circular(20),
                     ),
                   ),
-                  onPressed: () {
-                    controller.logout(); // Logout action
-                    Get.toNamed(Routes.HOME); // Redirect to homepage or other page
+                  onPressed: () async {
+                    await controller.logout(); // Logout action
                   },
                   child: const Text('Yes, logout'),
                 ),
-
               ],
             ),
           ],

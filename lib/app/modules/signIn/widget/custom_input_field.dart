@@ -1,4 +1,4 @@
-// widgets/custom_input_field.dart
+// custom_input_field.dart
 import 'package:flutter/material.dart';
 
 class CustomInputField extends StatelessWidget {
@@ -6,6 +6,7 @@ class CustomInputField extends StatelessWidget {
   final String hintText;
   final bool obscureText;
   final Widget? suffixIcon;
+  final TextEditingController? controller;
 
   const CustomInputField({
     Key? key,
@@ -13,6 +14,7 @@ class CustomInputField extends StatelessWidget {
     required this.hintText,
     this.obscureText = false,
     this.suffixIcon,
+    this.controller,
   }) : super(key: key);
 
   @override
@@ -29,11 +31,12 @@ class CustomInputField extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         TextField(
+          controller: controller,
           obscureText: obscureText,
           decoration: InputDecoration(
             hintText: hintText,
             filled: true,
-            fillColor: const Color(0xFFFFF9C4), // Warna latar belakang input
+            fillColor: const Color(0xFFFFF9C4),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide.none,

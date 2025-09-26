@@ -12,8 +12,11 @@ class DrinkItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: (){
-        if (drinkItem.name == 'Es Teh'){
+        if (drinkItem.name == 'Coffee'){
           Get.toNamed(Routes.TEH);
+        }
+        if (drinkItem.name == 'Chocolate Ice'){
+          Get.toNamed(Routes.COKLAT);
         }
       },
       child: Padding(

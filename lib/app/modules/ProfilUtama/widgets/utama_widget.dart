@@ -1,15 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:project_mobile/app/modules/ProfilUtama/controllers/utama_controller.dart';
 
-
-
-// Widget Custom untuk menampilkan TextField Profil
 class ProfileTextField extends StatelessWidget {
   final String label;
-  final String value;
+  final TextEditingController controller;
 
-  ProfileTextField({required this.label, required this.value});
+  ProfileTextField({required this.label, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -29,13 +24,16 @@ class ProfileTextField extends StatelessWidget {
           const SizedBox(height: 5),
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
             decoration: BoxDecoration(
               color: Colors.orange.shade100,
               borderRadius: BorderRadius.circular(20),
             ),
-            child: Text(
-              value,
+            child: TextField(
+              controller: controller, // Bind controller
+              decoration: const InputDecoration(
+                border: InputBorder.none,
+                contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+              ),
               style: const TextStyle(fontSize: 16),
             ),
           ),
@@ -44,4 +42,3 @@ class ProfileTextField extends StatelessWidget {
     );
   }
 }
-

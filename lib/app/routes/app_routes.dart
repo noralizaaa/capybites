@@ -26,6 +26,13 @@ abstract class Routes {
   static const CONFIRM = '/confirm';
   static const DETAILS = '/detail';
   static const PESAN = '/pesan';
+  static const RATE = '/rate';
+  static const AUDIO = '/audio';
+  static const SCANNER = '/scanner';
+  static const LOCATION = '/location';
+  static const RICE = '/rice';
+  static const NUGGET = '/nugget';
+  static const COKLAT = '/coklat';
 
 
 

@@ -4,6 +4,8 @@ import 'package:project_mobile/app/modules/details/controllers/detail_controller
 import 'package:project_mobile/app/routes/app_routes.dart';
 
 class DetailsView extends StatelessWidget {
+  const DetailsView({super.key});
+
   @override
   Widget build(BuildContext context) {
     final DetailsController controller = Get.find();
@@ -28,18 +30,17 @@ class DetailsView extends StatelessWidget {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 10),
-            Column(
+            Obx(() => Column(
+              children: controller.cartItems
+                  .map((item) => orderItem(item['name'], item['quantity'], item['price']))
+                  .toList(),
+            )),
+            Divider(),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                orderItem('Ayam Bakar', 2),
-                orderItem('Onion Ring', 1),
-                Divider(),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('Total', style: TextStyle(fontSize: 16)),
-                    Obx(() => Text('Rp ${controller.totalAmount}')),
-                  ],
-                ),
+                Text('Total', style: TextStyle(fontSize: 16)),
+                Obx(() => Text('Rp ${controller.totalAmount}', style: TextStyle(fontWeight: FontWeight.bold))),
               ],
             ),
             SizedBox(height: 20),
@@ -48,42 +49,49 @@ class DetailsView extends StatelessWidget {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    Icon(Icons.money, color: Colors.black),
-                    SizedBox(width: 10),
-                    Text('Cash', style: TextStyle(fontSize: 16)),
-                  ],
+            // Tombol QR Code
+            ElevatedButton(
+              onPressed: () {
+                Get.toNamed(Routes.SCANNER);
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.blue, // Warna latar belakang tombol
+                foregroundColor: Colors.white, // Warna teks tombol
+                padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    IconButton(
-                      icon: Icon(Icons.edit),
-                      onPressed: () {
-                        // Logic untuk edit payment method
-                      },
-                    ),
-                    Obx(() => Text('Rp ${controller.totalAmount}', style: TextStyle(fontSize: 16))),
-                  ],
+              ),
+              child: Text('QR Code'),
+            ),
+            SizedBox(height: 10),
+            // Tombol Cash (Below QR Code)
+            ElevatedButton(
+              onPressed: () {
+                // Add cash payment logic here
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.green, // Warna latar belakang tombol Cash
+                foregroundColor: Colors.white, // Warna teks tombol
+                padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
                 ),
-              ],
+              ),
+              child: Text('Cash'),
             ),
             SizedBox(height: 20),
             Center(
               child: SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: (){
+                  onPressed: () {
                     Get.toNamed(Routes.CANCEL_ORDER);
                   },
-                  child: Text('Cancel Order'),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.orange,
                   ),
+                  child: Text('Cancel Order'),
                 ),
               ),
             ),
@@ -93,12 +101,13 @@ class DetailsView extends StatelessWidget {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () {
-                    Get.toNamed(Routes.CONFIRM);
+                    controller.saveOrderToDatabase();  // Save order to database
+                    Get.toNamed(Routes.CONFIRM);      // Navigate to confirmation page
                   },
-                  child: Text('Pay Now'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color.fromARGB(255, 255, 191, 117), // Warna tombol untuk Pay Now
+                    backgroundColor: const Color.fromARGB(255, 255, 191, 117),
                   ),
+                  child: Text('Pay Now'),
                 ),
               ),
             ),
@@ -112,27 +121,23 @@ class DetailsView extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: Color(0xFFE95322), // Warna background sesuai gambar
-        selectedItemColor: Colors.amber[300], // Warna saat ikon dipilih
-        unselectedItemColor: Colors.amber[100], // Warna saat ikon tidak dipilih
-        showSelectedLabels: false, // Tidak menampilkan label saat dipilih
-        showUnselectedLabels: false, // Tidak menampilkan label saat tidak dipilih
+        backgroundColor: Color(0xFFE95322),
+        selectedItemColor: Colors.amber[300],
+        unselectedItemColor: Colors.amber[100],
+        showSelectedLabels: false,
+        showUnselectedLabels: false,
         iconSize: 30,
-        currentIndex: 0, // Indeks halaman saat ini (HomePage)
+        currentIndex: 0,
         onTap: (index) {
           if (index == 0) {
-            Get.toNamed(Routes.HOMEPAGE); // Navigasi ke halaman Orders
-          }
-          if (index == 1) {
-            Get.toNamed(Routes.ORDERS); // Navigasi ke halaman Orders
-          }
-          if (index == 2){
+            Get.toNamed(Routes.HOMEPAGE);
+          } else if (index == 1) {
+            Get.toNamed(Routes.ORDERS);
+          } else if (index == 2) {
             Get.toNamed(Routes.FAVORITE);
-          }
-          if (index == 3){
+          } else if (index == 3) {
             Get.toNamed(Routes.UTAMA);
           }
-          // Tambahkan logika untuk halaman lainnya jika diperlukan
         },
         items: <BottomNavigationBarItem>[
           BottomNavigationBarItem(
@@ -156,7 +161,6 @@ class DetailsView extends StatelessWidget {
               'assets/icons/favorite.png',
               width: 30,
               height: 30,
-
             ),
             label: '',
           ),
@@ -173,18 +177,20 @@ class DetailsView extends StatelessWidget {
     );
   }
 
-  Widget orderItem(String name, int quantity) {
+  Widget orderItem(String name, int quantity, double price) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(name),
         Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Text('$quantity Items'),
+            Text('Rp ${price * quantity}'), // Display total price per item
             IconButton(
               icon: Icon(Icons.edit, color: Colors.black),
               onPressed: () {
-                // Logic untuk edit item
+                // Logic to edit item
               },
             ),
           ],

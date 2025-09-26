@@ -5,42 +5,41 @@ class PesanSummaryItem extends StatelessWidget {
   final VoidCallback onCancel;
 
   const PesanSummaryItem({
-    Key? key,
+    super.key,
     required this.item,
     required this.onCancel,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Row(
-          children: [
-            // Menampilkan gambar
-            Image.asset(
+      child: ListTile(
+        leading: SizedBox(
+          width: 50, // Constrain width
+          height: 50, // Constrain height
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(8), // Optional: rounded corners
+            child: Image.asset(
               item['image'],
-              width: 50, // Ukuran gambar
-              height: 50,
               fit: BoxFit.cover,
             ),
-            SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(item['name'], style: TextStyle(fontWeight: FontWeight.bold)),
-                  Text("Price: Rp ${item['price']}"),
-                  Text("Quantity: ${item['quantity']}"),
-                  Text(item['time']),
-                ],
-              ),
-            ),
-            IconButton(
-              icon: Icon(Icons.delete),
-              onPressed: onCancel, // Fungsi untuk menghapus item
-            ),
+          ),
+        ),
+        title: Text(
+          item['name'],
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text("Price: Rp ${item['price']}"),
+            Text("Quantity: ${item['quantity']}"),
+            Text(item['time']),
           ],
+        ),
+        trailing: IconButton(
+          icon: const Icon(Icons.delete, color: Colors.red),
+          onPressed: onCancel,
         ),
       ),
     );

@@ -1,52 +1,66 @@
 import 'package:get/get.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:project_mobile/app/modules/cart/models/cart_item.dart';
 
 class PesanController extends GetxController {
-  var items = <Map<String, dynamic>>[].obs;
+  var cartItems = <CartItem>[].obs; // Observable list of cart items
+  final FirebaseFirestore firestore = FirebaseFirestore.instance;
 
-  PesanController() {
-    items.addAll([
-      {
-        "name": "Ayam Bakar",
-        "time": "29 Nov, 16:30 pm",
-        "price": 20000,
-        "quantity": 2,
-        "image": "assets/images/bakar.png", // Menambahkan jalur gambar
-      },
-      {
-        "name": "Onion Ring",
-        "time": "29 Nov, 12:00 pm",
-        "price": 15000,
-        "quantity": 1,
-        "image": "assets/images/onion.png", // Menambahkan jalur gambar
-      },
-    ]);
+  // Variabel untuk menyimpan lokasi yang dipilih
+  var location = "".obs;
+
+  // Menyimpan koordinat sebagai tipe Rxn<Map<String, double>>
+  var coordinates = Rxn<Map<String, double>>();
+
+  @override
+  void onInit() {
+    super.onInit();
+    fetchCartItems();
   }
 
-  // Mengambil gambar dari assets secara langsung (tidak ada fungsi untuk memilih gambar lagi)
-  String getImagePath(int index) {
-    if (index >= 0 && index < items.length) {
-      return items[index]['image'] ?? '';
-    } else {
-      return '';
+  // Fetch cart items from Firestore
+  Future<void> fetchCartItems() async {
+    try {
+      final snapshot = await firestore.collection('cartItems').get();
+      cartItems.value = snapshot.docs
+          .map((doc) => CartItem.fromMap(doc.data(), documentId: doc.id))
+          .toList();
+    } catch (e) {
+      print("Error fetching cart items: $e");
     }
   }
 
-  double get subtotal => items.fold(0.0, (sum, item) {
-    final price = (item['price'] as int?) ?? 0;
-    final quantity = (item['quantity'] as int?) ?? 0;
-    return sum + (price * quantity);
-  });
+  // Add a new item to the cart and store it in Firestore
+  Future<void> addCartItem(CartItem item) async {
+    try {
+      DocumentReference docRef = await firestore.collection('cartItems').add(item.toMap());
+      cartItems.add(item.copyWith(documentId: docRef.id));
+    } catch (e) {
+      print("Error adding cart item: $e");
+    }
+  }
 
-  double get taxAndFees => 5500.0;
-  double get delivery => 15000.0;
+  // Remove an item from the cart in Firestore and locally
+  Future<void> removeCartItem(String documentId) async {
+    try {
+      await firestore.collection('cartItems').doc(documentId).delete();
+      cartItems.removeWhere((item) => item.documentId == documentId);
+    } catch (e) {
+      print("Error removing cart item: $e");
+    }
+  }
+
+  // Calculate subtotal, tax, delivery, and total
+  double get subtotal => cartItems.fold(0, (sum, item) => sum + (item.price * item.quantity));
+  double get taxAndFees => subtotal * 0.1;
+  double get delivery => 5000;
   double get total => subtotal + taxAndFees + delivery;
 
-  void removeItem(int index) {
-    if (items.isNotEmpty && index >= 0 && index < items.length) {
-      items.removeAt(index);
-      update();
-    } else {
-      print("Indeks tidak valid atau list kosong");
+  // Fungsi untuk memperbarui lokasi dan koordinat
+  void setLocation(String newLocation, {Map<String, double>? newCoordinates}) {
+    location.value = newLocation;
+    if (newCoordinates != null) {
+      coordinates.value = newCoordinates;
     }
   }
 }

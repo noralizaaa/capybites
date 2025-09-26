@@ -6,7 +6,7 @@ class SummaryWidget extends StatelessWidget {
   final double delivery;
   final double total;
 
-  SummaryWidget({
+  const SummaryWidget({super.key,
     required this.subtotal,
     required this.taxAndFees,
     required this.delivery,

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:project_mobile/app/routes/app_routes.dart';
 
 class CompleteCard extends StatelessWidget {
   final String name;
@@ -74,7 +76,7 @@ class CompleteCard extends StatelessWidget {
                 children: [
                   ElevatedButton(
                     onPressed: () {
-                      // Aksi saat pengguna ingin memberikan review
+                      Get.toNamed(Routes.RATE); // Navigasi ke halaman Rate
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.orange,
